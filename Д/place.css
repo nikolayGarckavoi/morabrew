@@ -1,0 +1,200 @@
+@font-face {
+    font-family: font1;
+}
+body{
+    padding: 0;
+    margin: 0;
+    background-color: #4d6921;
+}
+.container{
+    width: 70vmax;
+    position: relative;
+    margin: 0 auto;
+}
+
+.headerInner{
+    font-family: font1;
+    color: antiquewhite;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2vmax;
+    position: relative;
+}
+.introTtile{
+    font-size: 5vmax;
+    margin-left: -8vmax;
+}
+.menu{
+    position: fixed;
+    top: 0;
+    left: -30vmax;
+    width: 25vmax;
+    height: 100%;
+    background-color: antiquewhite;
+    padding: 2vmax;
+    transition: left 0.3s ease;
+    outline: none;
+    z-index: 9999;
+}
+.menu.open{
+    left: 0;
+}
+#menuBtn{
+    font-size: 2vmax;
+    position: absolute;
+    top: 2.3vmax;
+    left: 37vmax;
+    z-index: 1000;
+    border: none;
+    cursor: pointer;
+}
+.menu a {
+    display: block;
+    color: #4d6921;
+    text-decoration: none;
+    padding: 1.5vmax;
+    font-family: font1;
+    font-size: 2vmax;
+    transition: 0.2s;
+    position: relative;
+    z-index: 10000;
+    cursor: pointer;
+}
+.menu a :hover{
+    color: #ffcc80;
+    padding-left: 1vmax;
+}
+.headerNumb{
+    font-size: 1.5vmax;
+    margin-top: 2.5vmax;
+}
+.map{
+    margin-left: 22vmax;
+    margin-top: 2vmax;
+}
+.intro1{
+    background-image: url(./images/31.jpg);
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: 30vmax;
+    height: 50vmax;
+    margin-right: 10vmax;
+}
+.intro1Title{
+    display: flex;
+    position: absolute;
+    font-size: 2.5vmax;
+    color: antiquewhite;
+    margin-top: 10vmax;
+    margin-left: 13vmax;
+}
+.inrtoSubTitle{
+    display: flex;
+    position: absolute;
+    font-family: font1;
+    font-size: 1.8vmax;
+    color: antiquewhite;
+    margin-top: 18.5vmax;
+    margin-left: 13vmax;
+}
+.intro2{
+    background-image: url(./images/30Арт.jpg);
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: 32vmax;
+    height: 50vmax;
+    margin-left: 10vmax;
+    margin-top: -4vmax;
+}
+.intro2Title{
+    display: flex;
+    position: absolute;
+    font-size: 2.5vmax;
+    color: antiquewhite;
+    padding-left: 44vmax;
+    margin-top: 11.5vmax;
+}
+.intro2SubTitle{
+    position: absolute;
+    font-family: font1;
+    font-size: 1.8vmax;
+    color: antiquewhite;
+    padding-left: 44vmax;
+    margin-top: 20vmax;
+}
+
+#map{
+    padding-bottom: 10vmax;
+}
+
+/* Кнопка прокрутки наверх */
+#scrollToTopBtn {
+    position: fixed;              /* фиксированное положение относительно окна */
+    bottom: 30px;                 /* отступ от нижнего края */
+    right: 30px;                  /* правый угол */
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: 50%;           /* идеальный круг */
+    background-color: green;    /* цвет кнопки (можно изменить) */
+    color: white;
+    font-size: 40px;              /* размер стрелки */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    opacity: 0;                   /* скрыта по умолчанию, появляется при прокрутке */
+    visibility: hidden;
+    z-index: 9999;                /* поверх всех элементов */
+}
+
+/* Эффект при наведении */
+#scrollToTopBtn:hover {
+    background-color: rgb(17, 223, 17);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Когда кнопка становится видимой */
+#scrollToTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Стрелка внутри  */
+#scrollToTopBtn::before {
+    content: "↑";                 /* символ стрелки вверх */
+    line-height: 1;
+    font-weight: bold;
+}
+
+
+@media (min-width: 769px) {
+    .inrtoSubTitle, .intro2SubTitle {
+        max-width: 40vmax;        
+        white-space: normal;
+        word-wrap: break-word;
+    }
+}
+
+/* Показываем десктопные блоки, скрываем мобильные (по умолчанию для всех экранов) */
+.desktop-only { display: block; }
+.mobile-only { display: none; }
+
+/* Карта: общие стили для всех устройств */
+#map {
+    width: 60vmax;
+    height: 30vmax;
+    margin: 2rem auto;
+}
+
+/* Адаптация для мобильных (перебивается в mobile.css, но оставим запас) */
+@media (max-width: 768px) {
+    #map {
+        width: 100% !important;
+        height: 300px !important;
+        margin: 20px 0 !important;
+    }
+}
