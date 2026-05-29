@@ -1,0 +1,254 @@
+@font-face {
+    font-family: font1;
+}
+body{
+    padding: 0;
+    margin: 0;
+    background-color: #4d6921;
+}
+.container{
+    width: 70vmax;
+    position: relative;
+    margin: 0 auto;
+}
+
+.headerInner{
+    font-family: font1;
+    color: antiquewhite;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2vmax;
+    position: relative;
+}
+.introTtile{
+    font-size: 5vmax;
+    margin-left: -8vmax;
+}
+.menu{
+    position: fixed;
+    top: 0;
+    left: -30vmax;
+    width: 25vmax;
+    height: 100%;
+    background-color: antiquewhite;
+    padding: 2vmax;
+    transition: left 0.3s ease;
+    outline: none;
+    z-index: 9999;
+}
+.menu.open{
+    left: 0;
+}
+#menuBtn{
+    font-size: 2vmax;
+    position: absolute;
+    top: 2.3vmax;
+    left: 37vmax;
+    z-index: 1000;
+    border: none;
+    cursor: pointer;
+}
+.menu a {
+    display: block;
+    color: #4d6921;
+    text-decoration: none;
+    padding: 1.5vmax;
+    font-family: font1;
+    font-size: 2vmax;
+    transition: 0.2s;
+    z-index: 10000;
+}
+.menu a :hover{
+    color: antiquewhite;
+    padding-left: 1vmax;
+}
+.headerNumb{
+    font-size: 1.5vmax;
+    margin-top: 2.5vmax;
+}
+.intro1{
+    background-image: url(./images/20.jpg);
+    background-size: 30vmax;
+    background-position: right;
+    background-repeat: no-repeat;
+    height: 50vmax;
+    margin-top: -7vmax;
+    margin-right: 5vmax;
+}
+.intro1Title{
+    color: antiquewhite;
+    font-size: 3.5vmax;
+    margin-top: 11vmax;
+    margin-left: 12vmax;
+}
+.name-column{
+    color: antiquewhite;
+    margin-top: -21.5vmax;
+    margin-left: 12vmax;
+    font-weight: bold;
+    font-size: 2vmax;
+}
+.name{
+    margin-bottom: 20px;
+    
+}
+.coffee-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 2vmax;
+    text-align: center;
+    margin-top: 3vmax;
+    margin-left: -4vmax;
+}
+.size-column {
+    margin: 0;
+    padding: 0;
+}
+.volume {
+    font-weight: bold;
+    font-size: 2vmax;
+    margin-bottom: 20px;
+    color: antiquewhite;
+}
+.price{
+    margin: 5px 1rem;
+    margin-bottom: 20px;
+    font-size: 2vmax;
+    color: antiquewhite;
+}
+.intro2{
+    background-image: url(./images/22.jpg);
+    background-size: 30vmax;
+    background-position: left;
+    background-repeat: no-repeat;
+    height: 50vmax;
+    margin-top: 3vmax;
+    margin-left: 8vmax;
+}
+.intro2Title{
+    color: antiquewhite;
+    font-size: 3.5vmax;
+    margin-left: 4vmax;
+}
+.name-column2{
+    color: antiquewhite;
+    margin-top: -21.5vmax;
+    font-weight: bold;
+    font-size: 2vmax;
+    text-align: left;
+    margin-left: 42vmax;
+}
+.coffee-sizes2{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: right;
+    gap: 2vmax;
+    text-align: center;
+    margin-right: 10vmax;
+    margin-top: 7vmax;
+}
+.intro3{
+    background-image: url(./images/23.jpg);
+    background-size: 33vmax;
+    background-position: right;
+    background-repeat: no-repeat;
+    height: 50vmax;
+    margin-top: -3vmax;
+    margin-right: 5vmax;
+}
+.itro3Title{
+    color: antiquewhite;
+    font-size: 3.5vmax;
+    margin-left: 13vmax;
+}
+.coffee-sizes3{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 2vmax;
+    text-align: center;
+    margin-top: 6vmax;
+    margin-left: -4vmax;
+}
+.name-column3{
+    color: antiquewhite;
+    margin-top: -14.5vmax;
+    font-weight: bold;
+    font-size: 2vmax;
+    text-align: left;
+    margin-left: 12vmax;
+}
+
+/* Кнопка прокрутки наверх */
+#scrollToTopBtn {
+    position: fixed;              /* фиксированное положение относительно окна */
+    bottom: 30px;                 /* отступ от нижнего края */
+    right: 30px;                  /* правый угол */
+    width: 56px;
+    height: 56px;
+    border: none;
+    border-radius: 50%;           /* идеальный круг */
+    background-color: green;    /* цвет кнопки (можно изменить) */
+    color: white;
+    font-size: 40px;              /* размер стрелки */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    opacity: 0;                   /* скрыта по умолчанию, появляется при прокрутке */
+    visibility: hidden;
+    z-index: 9999;                /* поверх всех элементов */
+}
+
+/* Эффект при наведении */
+#scrollToTopBtn:hover {
+    background-color: rgb(17, 223, 17);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Когда кнопка становится видимой */
+#scrollToTopBtn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Стрелка внутри  */
+#scrollToTopBtn::before {
+    content: "↑";                 /* символ стрелки вверх */
+    line-height: 1;
+    font-weight: bold;
+}
+
+/* Оригинальные блоки для десктопа */
+.desktop-coffee-grid {
+    display: block;
+}
+.mobile-table-wrapper {
+    display: none;
+}
+
+/* Восстанавливаем оригинальное позиционирование для десктопа */
+.intro1 .desktop-coffee-grid .coffee-sizes,
+.intro2 .desktop-coffee-grid .coffee-sizes2,
+.intro3 .desktop-coffee-grid .coffee-sizes3 {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 2vmax;
+    text-align: center;
+    margin-top: 3vmax;
+}
+.intro1 .desktop-coffee-grid .name-column {
+    margin-top: -21.5vmax;
+    margin-left: 12vmax;
+    font-weight: bold;
+    font-size: 2vmax;
+}
+/* и так для остальных — у вас уже есть эти стили, они остаются без изменений */
+/* Показываем десктопные блоки, скрываем мобильные (по умолчанию для всех экранов) */
+.desktop-only { display: block; }
+.mobile-only { display: none; }
